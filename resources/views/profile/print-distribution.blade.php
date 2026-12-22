@@ -119,6 +119,11 @@
                 -webkit-print-color-adjust: exact;
                 print-color-adjust: exact;
             }
+
+            .print-avatar {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
         }
     </style>
 </head>
@@ -157,9 +162,18 @@
             <!-- Operative Summary Meta -->
             <div class="row g-2 mb-4">
                 <div class="col-12 col-md-6 col-lg-3">
-                    <div class="stat-box">
-                        <span class="text-muted small font-rajdhani d-block">OPERATIVE</span>
-                        <strong class="font-rajdhani text-white fs-6 text-truncate d-block">{{ $user->name }}</strong>
+                    <div class="stat-box d-flex align-items-center gap-2">
+                        @if ($user->profile_picture)
+                            <img src="{{ asset('storage/' . $user->profile_picture) }}" alt="{{ $user->name }}" class="object-fit-cover shadow-sm print-avatar" style="width: 38px; height: 38px; border-radius: 50%; border: 1.5px solid var(--neon-cyan); flex-shrink: 0;">
+                        @else
+                            <div class="d-flex align-items-center justify-content-center fw-bold print-avatar" style="width: 38px; height: 38px; border-radius: 50%; background: #00f0ff; color: #0a0814; font-size: 0.9rem; flex-shrink: 0;">
+                                {{ strtoupper(substr($user->name, 0, 1)) }}
+                            </div>
+                        @endif
+                        <div class="overflow-hidden">
+                            <span class="text-muted small font-rajdhani d-block" style="line-height: 1.2;">OPERATIVE</span>
+                            <strong class="font-rajdhani text-white fs-6 text-truncate d-block" style="line-height: 1.3;" title="{{ $user->name }}">{{ $user->name }}</strong>
+                        </div>
                     </div>
                 </div>
                 <div class="col-12 col-md-6 col-lg-3">

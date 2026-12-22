@@ -471,6 +471,182 @@ body.retro-neon a.btn-neon-cyan.disabled {
     }
 }
 
+/* Warning Buttons: Black text inside all elements */
+.btn-warning,
+button.btn-warning,
+a.btn-warning,
+.retro-neon .btn-warning,
+.retro-neon button.btn-warning,
+.retro-neon a.btn-warning,
+body.retro-neon .btn-warning,
+body.retro-neon button.btn-warning,
+body.retro-neon a.btn-warning {
+    --bs-btn-color: #000000;
+    --bs-btn-hover-color: #000000;
+    --bs-btn-active-color: #000000;
+    --bs-btn-disabled-color: #000000;
+    background: #ffe600 !important;
+    color: #000000 !important;
+    border: none !important;
+    font-weight: 700;
+    box-shadow: 0 0 15px rgba(255, 230, 0, 0.5);
+
+    &,
+    &:hover,
+    &:focus,
+    &:focus-visible,
+    &:active,
+    &:visited,
+    &.active,
+    &:disabled,
+    &.disabled {
+        color: #000000 !important;
+    }
+
+    *,
+    span,
+    i,
+    svg,
+    small,
+    strong,
+    em,
+    b,
+    div,
+    p,
+    a,
+    .btn-text,
+    .small,
+    .text-dark,
+    .text-muted,
+    .text-white,
+    .text-light,
+    .text-secondary,
+    .text-black {
+        color: #000000 !important;
+    }
+}
+
+.btn-warning:hover,
+button.btn-warning:hover,
+a.btn-warning:hover,
+.btn-warning:focus,
+button.btn-warning:focus,
+a.btn-warning:focus,
+.btn-warning:focus-visible,
+button.btn-warning:focus-visible,
+a.btn-warning:focus-visible,
+.btn-warning:active,
+button.btn-warning:active,
+a.btn-warning:active,
+.btn-warning.active,
+button.btn-warning.active,
+a.btn-warning.active,
+.retro-neon .btn-warning:hover,
+.retro-neon button.btn-warning:hover,
+.retro-neon a.btn-warning:hover,
+.retro-neon .btn-warning:focus,
+.retro-neon button.btn-warning:focus,
+.retro-neon a.btn-warning:focus,
+.retro-neon .btn-warning:focus-visible,
+.retro-neon button.btn-warning:focus-visible,
+.retro-neon a.btn-warning:focus-visible,
+.retro-neon .btn-warning:active,
+.retro-neon button.btn-warning:active,
+.retro-neon a.btn-warning:active,
+.retro-neon .btn-warning.active,
+.retro-neon button.btn-warning.active,
+.retro-neon a.btn-warning.active,
+body.retro-neon .btn-warning:hover,
+body.retro-neon button.btn-warning:hover,
+body.retro-neon a.btn-warning:hover,
+body.retro-neon .btn-warning:focus,
+body.retro-neon button.btn-warning:focus,
+body.retro-neon a.btn-warning:focus,
+body.retro-neon .btn-warning:focus-visible,
+body.retro-neon button.btn-warning:focus-visible,
+body.retro-neon a.btn-warning:focus-visible,
+body.retro-neon .btn-warning:active,
+body.retro-neon button.btn-warning:active,
+body.retro-neon a.btn-warning:active,
+body.retro-neon .btn-warning.active,
+body.retro-neon button.btn-warning.active,
+body.retro-neon a.btn-warning.active {
+    background: #fff04d !important;
+    color: #000000 !important;
+    box-shadow: 0 0 25px rgba(255, 230, 0, 0.8);
+    transform: translateY(-1px);
+
+    *,
+    span,
+    i,
+    svg,
+    small,
+    strong,
+    em,
+    b,
+    div,
+    p,
+    a,
+    .btn-text,
+    .small,
+    .text-dark,
+    .text-muted,
+    .text-white,
+    .text-light,
+    .text-secondary,
+    .text-black {
+        color: #000000 !important;
+    }
+}
+
+.btn-warning:disabled,
+button.btn-warning:disabled,
+a.btn-warning:disabled,
+.btn-warning.disabled,
+button.btn-warning.disabled,
+a.btn-warning.disabled,
+.retro-neon .btn-warning:disabled,
+.retro-neon button.btn-warning:disabled,
+.retro-neon a.btn-warning:disabled,
+.retro-neon .btn-warning.disabled,
+.retro-neon button.btn-warning.disabled,
+.retro-neon a.btn-warning.disabled,
+body.retro-neon .btn-warning:disabled,
+body.retro-neon button.btn-warning:disabled,
+body.retro-neon a.btn-warning:disabled,
+body.retro-neon .btn-warning.disabled,
+body.retro-neon button.btn-warning.disabled,
+body.retro-neon a.btn-warning.disabled {
+    background: #e6ce00 !important;
+    color: #000000 !important;
+    opacity: 0.65;
+    box-shadow: none !important;
+    transform: none !important;
+    cursor: not-allowed;
+
+    *,
+    span,
+    i,
+    svg,
+    small,
+    strong,
+    em,
+    b,
+    div,
+    p,
+    a,
+    .btn-text,
+    .small,
+    .text-dark,
+    .text-muted,
+    .text-white,
+    .text-light,
+    .text-secondary,
+    .text-black {
+        color: #000000 !important;
+    }
+}
+
 .btn-neon-outline {
     background: transparent !important;
     border: 1px solid var(--neon-cyan) !important;

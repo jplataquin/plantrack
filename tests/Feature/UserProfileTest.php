@@ -398,16 +398,26 @@ class UserProfileTest extends TestCase
             ['description' => 'Target Void', 'quantity' => '1', 'status' => 'Void'],
         ]);
 
+        // Test with fallback initial (no profile picture)
         $response = $this->actingAs($this->marshall)->get(route('profile.distribution.print', $this->user));
 
         $response->assertStatus(200);
         $response->assertSee('COMPONENT PERFORMANCE DISTRIBUTION');
         $response->assertSee($this->user->name);
+        $response->assertSee('print-avatar');
+        $response->assertSee(strtoupper(substr($this->user->name, 0, 1)));
         $response->assertSee('Target Objectives');
         $response->assertSee('Resources');
         $response->assertSee('Risk Management');
         $response->assertSee('Budget Items');
         $response->assertSee('window.print()', false);
+
+        // Test with profile picture thumbnail
+        $this->user->update(['profile_picture' => 'avatars/agent-smith.png']);
+        $responseWithPicture = $this->actingAs($this->marshall)->get(route('profile.distribution.print', $this->user));
+        $responseWithPicture->assertStatus(200);
+        $responseWithPicture->assertSee(asset('storage/avatars/agent-smith.png'));
+        $responseWithPicture->assertSee('print-avatar');
     }
 
     public function test_executor_distribution_print_route_renders_correctly(): void
