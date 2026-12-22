@@ -309,4 +309,58 @@ class PlanWeightsTest extends TestCase
         $executorShow->assertDontSee('id="editWeightsModal"', false);
         $executorShow->assertDontSee('data-bs-target="#editWeightsModal"', false);
     }
+
+    public function test_void_auxiliary_categories_add_weights_to_target_weight_in_evaluation_score(): void
+    {
+        $plan = PlanRecord::create([
+            'title' => 'Void Weight Reallocation Plan',
+            'executor_id' => $this->executor->id,
+            'status' => 'Open',
+            'start_date' => now(),
+            'end_date' => now()->addDays(14),
+            'target_weight' => 60.0,
+            'resource_weight' => 20.0,
+            'risk_weight' => 10.0,
+            'budget_weight' => 10.0,
+        ]);
+
+        // Target: 50% (1 Hit, 1 Missed)
+        $plan->targetObjectives()->createMany([
+            ['description' => 'Target 1', 'quantity' => '1', 'status' => 'Hit'],
+            ['description' => 'Target 2', 'quantity' => '1', 'status' => 'Missed'],
+        ]);
+
+        // Resources: 100% Void (Should add 20% to Target)
+        $plan->resources()->create([
+            'description' => 'Res Void',
+            'quantity' => '1',
+            'target_date' => now()->addDays(5),
+            'status' => 'Void',
+        ]);
+
+        // Risks: 100% Void (Should add 10% to Target)
+        $plan->riskManagements()->create([
+            'risk' => 'Risk Void',
+            'impact' => 'Low',
+            'mitigation' => 'None',
+            'status' => 'Void',
+        ]);
+
+        // Budget: 1 Hit (Score: 100%, 10% weight)
+        $plan->budgets()->create([
+            'description' => 'Budget Hit',
+            'quantity' => '500',
+            'status' => 'Hit',
+        ]);
+
+        // Target score = 50.0%
+        // Target weight becomes: 60 + 20 (from Resource) + 10 (from Risk) = 90%
+        // Budget score = 100.0%, weight remains 10%
+        // Total Evaluation Score = (50.0 * 0.90) + (100.0 * 0.10) = 45.0 + 10.0 = 55.0%
+        $this->assertEquals(50.0, $plan->target_score);
+        $this->assertEquals(0.0, $plan->resource_score);
+        $this->assertEquals(0.0, $plan->risk_score);
+        $this->assertEquals(100.0, $plan->budget_score);
+        $this->assertEquals(55.0, $plan->evaluation_score);
+    }
 }

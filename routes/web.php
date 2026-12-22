@@ -105,6 +105,14 @@ Route::middleware('auth')->group(function () {
     Route::delete('profile/avatar', [ProfileController::class, 'deleteAvatar'])->name('profile.avatar.destroy');
 
     // Operative Profile Page & Account Management
+    Route::get('profile/{user}/distribution/print', [ProfileController::class, 'printDistribution'])
+        ->where('user', '[0-9]+')
+        ->name('profile.distribution.print');
+    Route::get('profile/distribution/print', [ProfileController::class, 'printDistribution'])
+        ->name('profile.my-distribution.print');
+    Route::get('executors/{executor}/distribution/print', [ProfileController::class, 'printDistribution'])
+        ->where('executor', '[0-9]+')
+        ->name('executors.distribution.print');
     Route::get('profile/{user?}', [ProfileController::class, 'show'])
         ->where('user', '[0-9]+')
         ->name('profile.show');

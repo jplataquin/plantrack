@@ -203,6 +203,30 @@ class ProfileController extends Controller
             : 0.0;
 
         // Calculate Component Distribution for Closed Plans
+        $componentStats = $this->calculateComponentDistributionStats($closedPlans);
+
+        return view('profile.show', compact(
+            'user',
+            'isOwnProfile',
+            'isAdmin',
+            'isMarshall',
+            'isExecutor',
+            'assignedPlans',
+            'assignedPlansCount',
+            'openPlansCount',
+            'reviewPlansCount',
+            'closedPlansCount',
+            'voidPlansCount',
+            'averageScore',
+            'componentStats'
+        ));
+    }
+
+    /**
+     * Calculate component distribution statistics for a collection of closed plans.
+     */
+    public function calculateComponentDistributionStats($closedPlans): array
+    {
         $componentStats = [
             'targets' => ['hit' => 0, 'missed' => 0, 'void' => 0, 'total' => 0],
             'resources' => ['hit' => 0, 'missed' => 0, 'void' => 0, 'total' => 0],
@@ -220,24 +244,50 @@ class ProfileController extends Controller
         }
 
         foreach ($componentStats as $type => &$stats) {
+            $stats['valid_total'] = $stats['hit'] + $stats['missed'];
             $stats['total'] = $stats['hit'] + $stats['missed'] + $stats['void'];
-            $stats['hit_pct'] = $stats['total'] > 0 ? round(($stats['hit'] / $stats['total']) * 100, 1) : 0;
-            $stats['missed_pct'] = $stats['total'] > 0 ? round(($stats['missed'] / $stats['total']) * 100, 1) : 0;
-            $stats['void_pct'] = $stats['total'] > 0 ? round(($stats['void'] / $stats['total']) * 100, 1) : 0;
+            $stats['hit_pct'] = $stats['valid_total'] > 0 ? round(($stats['hit'] / $stats['valid_total']) * 100, 1) : 0;
+            $stats['missed_pct'] = $stats['valid_total'] > 0 ? round(($stats['missed'] / $stats['valid_total']) * 100, 1) : 0;
+            $stats['void_pct'] = 0;
         }
 
-        return view('profile.show', compact(
+        return $componentStats;
+    }
+
+    /**
+     * Dedicated printable view for an operative's Component Performance Distribution.
+     */
+    public function printDistribution(?User $user = null)
+    {
+        if (! $user || ! $user->exists) {
+            $routeParam = request()->route('user') ?? request()->route('executor');
+            if ($routeParam instanceof User) {
+                $user = $routeParam;
+            } elseif ($routeParam) {
+                $user = User::find($routeParam);
+            }
+        }
+
+        $targetUser = ($user && $user->exists) ? $user : Auth::user();
+        $user = $targetUser;
+
+        $closedPlans = $user->planRecords()
+            ->with(['targetObjectives', 'resources', 'riskManagements', 'budgets'])
+            ->where('status', 'Close')
+            ->orderBy('start_date', 'desc')
+            ->get();
+
+        $closedPlansCount = $closedPlans->count();
+        $averageScore = $closedPlansCount > 0
+            ? round($closedPlans->avg(fn ($plan) => $plan->evaluation_score), 2)
+            : 0.0;
+
+        $componentStats = $this->calculateComponentDistributionStats($closedPlans);
+
+        return view('profile.print-distribution', compact(
             'user',
-            'isOwnProfile',
-            'isAdmin',
-            'isMarshall',
-            'isExecutor',
-            'assignedPlans',
-            'assignedPlansCount',
-            'openPlansCount',
-            'reviewPlansCount',
+            'closedPlans',
             'closedPlansCount',
-            'voidPlansCount',
             'averageScore',
             'componentStats'
         ));

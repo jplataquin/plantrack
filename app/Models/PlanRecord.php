@@ -204,7 +204,7 @@ class PlanRecord extends Model
         $valid = $total - $void;
 
         if ($valid <= 0) {
-            return 100.0;
+            return 0.0;
         }
 
         return round(($hit / $valid) * 100, 2);
@@ -276,6 +276,23 @@ class PlanRecord extends Model
         $resourceWeight = $this->resource_weight;
         $riskWeight = $this->risk_weight;
         $budgetWeight = $this->budget_weight;
+
+        $hasValidResources = ($this->resources->count() - $this->resources->where('status', 'Void')->count()) > 0;
+        $hasValidRisks = ($this->riskManagements->count() - $this->riskManagements->where('status', 'Void')->count()) > 0;
+        $hasValidBudgets = ($this->budgets->count() - $this->budgets->where('status', 'Void')->count()) > 0;
+
+        if (! $hasValidResources) {
+            $targetWeight += $resourceWeight;
+            $resourceWeight = 0;
+        }
+        if (! $hasValidRisks) {
+            $targetWeight += $riskWeight;
+            $riskWeight = 0;
+        }
+        if (! $hasValidBudgets) {
+            $targetWeight += $budgetWeight;
+            $budgetWeight = 0;
+        }
 
         $finalScore = ($this->target_score * ($targetWeight / 100))
             + ($this->resource_score * ($resourceWeight / 100))

@@ -280,17 +280,17 @@ class UserProfileTest extends TestCase
         $response->assertSee('RISK MANAGEMENT');
         $response->assertSee('BUDGET ITEMS');
 
-        // Targets: 1 Hit (50.0%), 1 Missed (50.0%), 0 Void (0.0%), 2 Total
+        // Targets: 1 Hit (50.0%), 1 Missed (50.0%), 0 Void (Ignored), 2 Total
         $response->assertSee('1 Hit (50.0%)');
         $response->assertSee('1 Missed (50.0%)');
-        $response->assertSee('0 Void (0.0%)');
+        $response->assertSee('0 Void (Ignored)');
         $response->assertSee('2 Total');
 
         // Resources: 1 Hit (100.0%)
         $response->assertSee('1 Hit (100.0%)');
 
-        // Risks: 1 Void (100.0%)
-        $response->assertSee('1 Void (100.0%)');
+        // Risks: 1 Void (Ignored)
+        $response->assertSee('1 Void (Ignored)');
     }
 
     public function test_user_can_view_another_users_profile_page(): void
@@ -380,5 +380,57 @@ class UserProfileTest extends TestCase
         $response->assertStatus(200);
         $response->assertSee(route('profile.show', $this->user));
         $response->assertSee('Agent Smith');
+    }
+
+    public function test_user_can_view_dedicated_component_distribution_print_page(): void
+    {
+        $plan = PlanRecord::create([
+            'title' => 'Printable Distribution Plan',
+            'executor_id' => $this->user->id,
+            'status' => 'Close',
+            'start_date' => now()->subDays(20),
+            'end_date' => now()->subDays(5),
+        ]);
+
+        $plan->targetObjectives()->createMany([
+            ['description' => 'Target Hit', 'quantity' => '1', 'status' => 'Hit'],
+            ['description' => 'Target Missed', 'quantity' => '1', 'status' => 'Missed'],
+            ['description' => 'Target Void', 'quantity' => '1', 'status' => 'Void'],
+        ]);
+
+        $response = $this->actingAs($this->marshall)->get(route('profile.distribution.print', $this->user));
+
+        $response->assertStatus(200);
+        $response->assertSee('COMPONENT PERFORMANCE DISTRIBUTION');
+        $response->assertSee($this->user->name);
+        $response->assertSee('Target Objectives');
+        $response->assertSee('Resources');
+        $response->assertSee('Risk Management');
+        $response->assertSee('Budget Items');
+        $response->assertSee('window.print()', false);
+    }
+
+    public function test_executor_distribution_print_route_renders_correctly(): void
+    {
+        $response = $this->actingAs($this->marshall)->get(route('executors.distribution.print', $this->user));
+
+        $response->assertStatus(200);
+        $response->assertSee('COMPONENT PERFORMANCE DISTRIBUTION');
+        $response->assertSee($this->user->name);
+    }
+
+    public function test_profile_and_executor_pages_render_print_distribution_links_with_new_tab_target(): void
+    {
+        // Profile show page
+        $profileResponse = $this->actingAs($this->marshall)->get(route('profile.show', $this->user));
+        $profileResponse->assertStatus(200);
+        $profileResponse->assertSee(route('profile.distribution.print', $this->user));
+        $profileResponse->assertSee('target="_blank"', false);
+
+        // Executor show page
+        $executorResponse = $this->actingAs($this->marshall)->get(route('executors.show', $this->user));
+        $executorResponse->assertStatus(200);
+        $executorResponse->assertSee(route('executors.distribution.print', $this->user));
+        $executorResponse->assertSee('target="_blank"', false);
     }
 }

@@ -357,12 +357,17 @@
                         <i class="bi bi-bar-chart-steps text-neon-cyan fs-4"></i>
                         <div>
                             <h5 class="font-orbitron text-white mb-0">COMPONENT PERFORMANCE DISTRIBUTION</h5>
-                            <small class="text-muted">Hit vs Missed vs Void percentage distribution for closed plans</small>
+                            <small class="text-muted">Hit vs Missed percentage distribution for closed plans</small>
                         </div>
                     </div>
-                    <span class="badge" style="background: rgba(0, 255, 136, 0.15); color: #00ff88; border: 1px solid rgba(0, 255, 136, 0.4); font-size: 0.72rem;">
-                        <i class="bi bi-award-fill me-1"></i>{{ $closedPlansCount }} CLOSED {{ Str::plural('PLAN', $closedPlansCount) }}
-                    </span>
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="badge" style="background: rgba(0, 255, 136, 0.15); color: #00ff88; border: 1px solid rgba(0, 255, 136, 0.4); font-size: 0.72rem;">
+                            <i class="bi bi-award-fill me-1"></i>{{ $closedPlansCount }} CLOSED {{ Str::plural('PLAN', $closedPlansCount) }}
+                        </span>
+                        <a href="{{ route('profile.distribution.print', $user) }}" target="_blank" rel="noopener noreferrer" class="btn btn-neon-cyan text-black btn-sm font-rajdhani fw-bold py-1 px-2 d-inline-flex align-items-center gap-1" title="Print Component Performance Distribution (New Tab)">
+                            <i class="bi bi-printer"></i> PRINT
+                        </a>
+                    </div>
                 </div>
 
                 <div class="d-flex flex-column gap-3">
@@ -389,15 +394,14 @@
                                     <span class="text-muted">&bull;</span>
                                     <span class="text-neon-pink fw-bold" style="color: #ff0055;">{{ $cat['missed'] }} Missed ({{ number_format($cat['missed_pct'], 1) }}%)</span>
                                     <span class="text-muted">&bull;</span>
-                                    <span class="text-secondary fw-bold">{{ $cat['void'] }} Void ({{ number_format($cat['void_pct'], 1) }}%)</span>
+                                    <span class="text-secondary fw-bold">{{ $cat['void'] }} Void (Ignored)</span>
                                     <span class="badge bg-secondary bg-opacity-25 text-light ms-1">{{ $cat['total'] }} Total</span>
                                 </div>
                             </div>
                             <div class="progress" style="height: 10px; background-color: rgba(255, 255, 255, 0.08); border-radius: 5px; overflow: hidden;">
-                                @if ($cat['total'] > 0)
+                                @if (($cat['valid_total'] ?? 0) > 0)
                                     <div class="progress-bar bg-success" role="progressbar" style="width: {{ $cat['hit_pct'] }}%;" aria-valuenow="{{ $cat['hit_pct'] }}" aria-valuemin="0" aria-valuemax="100" title="Hit: {{ $cat['hit_pct'] }}%"></div>
                                     <div class="progress-bar" role="progressbar" style="width: {{ $cat['missed_pct'] }}%; background-color: #ff0055;" aria-valuenow="{{ $cat['missed_pct'] }}" aria-valuemin="0" aria-valuemax="100" title="Missed: {{ $cat['missed_pct'] }}%"></div>
-                                    <div class="progress-bar bg-secondary" role="progressbar" style="width: {{ $cat['void_pct'] }}%;" aria-valuenow="{{ $cat['void_pct'] }}" aria-valuemin="0" aria-valuemax="100" title="Void: {{ $cat['void_pct'] }}%"></div>
                                 @else
                                     <div class="progress-bar bg-secondary bg-opacity-25" role="progressbar" style="width: 100%;" title="No evaluated components"></div>
                                 @endif
@@ -414,10 +418,6 @@
                     <div class="d-flex align-items-center gap-1">
                         <span class="d-inline-block rounded-circle" style="width: 8px; height: 8px; background-color: #ff0055;"></span>
                         <span class="text-muted">Missed</span>
-                    </div>
-                    <div class="d-flex align-items-center gap-1">
-                        <span class="d-inline-block rounded-circle" style="width: 8px; height: 8px; background-color: #6c757d;"></span>
-                        <span class="text-muted">Void</span>
                     </div>
                 </div>
             </div>

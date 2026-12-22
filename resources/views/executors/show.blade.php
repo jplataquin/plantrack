@@ -129,6 +129,9 @@
 
                     <!-- Footer Actions in Sidebar -->
                     <div class="mt-auto pt-3 border-top border-secondary">
+                        <a href="{{ route('executors.distribution.print', $executor) }}" target="_blank" rel="noopener noreferrer" class="btn btn-neon-cyan text-black btn-sm w-100 mb-2 font-rajdhani fw-bold d-inline-flex align-items-center justify-content-center gap-1" title="Print Component Performance Distribution (New Tab)">
+                            <i class="bi bi-printer me-1"></i> PRINT DISTRIBUTION
+                        </a>
                         <a href="{{ route('plans.create', ['executor_id' => $executor->id]) }}" class="btn btn-neon-orange btn-sm w-100 mb-2">
                             <i class="bi bi-plus-lg me-1"></i> Assign New Plan
                         </a>

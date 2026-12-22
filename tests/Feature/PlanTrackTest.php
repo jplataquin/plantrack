@@ -715,7 +715,7 @@ class PlanTrackTest extends TestCase
         $response->assertSee('0.0%');
     }
 
-    public function test_plan_record_scoring_with_all_void_items_defaults_to_100_percent(): void
+    public function test_plan_record_scoring_with_all_void_items_defaults_to_zero_percent(): void
     {
         $plan = PlanRecord::create([
             'title' => 'Voided Plan for Scoring',
@@ -746,10 +746,10 @@ class PlanTrackTest extends TestCase
             'status' => 'Void',
         ]);
 
-        $this->assertEquals(100.0, $plan->target_score);
-        $this->assertEquals(100.0, $plan->resource_score);
-        $this->assertEquals(100.0, $plan->risk_score);
-        $this->assertEquals(100.0, $plan->evaluation_score);
+        $this->assertEquals(0.0, $plan->target_score);
+        $this->assertEquals(0.0, $plan->resource_score);
+        $this->assertEquals(0.0, $plan->risk_score);
+        $this->assertEquals(0.0, $plan->evaluation_score);
     }
 
     public function test_plan_record_weighted_score_calculation(): void
