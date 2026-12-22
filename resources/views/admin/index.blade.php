@@ -21,7 +21,7 @@
             <a href="{{ route('admin.marshalls.create') }}" class="btn btn-neon-violet font-rajdhani fw-bold d-inline-flex align-items-center gap-2">
                 <i class="bi bi-shield-shaded"></i> PROVISION MARSHALL
             </a>
-            <a href="{{ route('admin.executors.create') }}" class="btn btn-neon-cyan font-rajdhani fw-bold d-inline-flex align-items-center gap-2">
+            <a href="{{ route('admin.executors.create') }}" class="btn btn-neon-cyan text-black font-rajdhani fw-bold d-inline-flex align-items-center gap-2">
                 <i class="bi bi-lightning-charge-fill"></i> PROVISION EXECUTOR
             </a>
         </div>
@@ -105,7 +105,7 @@
                     <a href="{{ route('admin.index', array_merge(request()->except('page'), ['role' => 'Marshall'])) }}" class="btn btn-sm {{ request('role') === 'Marshall' ? 'btn-neon-violet' : 'btn-outline-secondary' }}">
                         MARSHALLS ({{ $metrics['total_marshalls'] }})
                     </a>
-                    <a href="{{ route('admin.index', array_merge(request()->except('page'), ['role' => 'Executor'])) }}" class="btn btn-sm {{ request('role') === 'Executor' ? 'btn-neon-cyan' : 'btn-outline-secondary' }}">
+                    <a href="{{ route('admin.index', array_merge(request()->except('page'), ['role' => 'Executor'])) }}" class="btn btn-sm {{ request('role') === 'Executor' ? 'btn-neon-cyan text-black' : 'btn-outline-secondary' }}">
                         EXECUTORS ({{ $metrics['total_executors'] }})
                     </a>
                     <a href="{{ route('admin.index', array_merge(request()->except('page'), ['role' => 'Admin'])) }}" class="btn btn-sm {{ request('role') === 'Admin' ? 'btn-danger' : 'btn-outline-secondary' }}">

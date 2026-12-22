@@ -39,6 +39,36 @@ class NeonCyanButtonStylingTest extends TestCase
         );
     }
 
+    public function test_all_blade_templates_with_btn_neon_cyan_include_text_black(): void
+    {
+        $viewsPath = resource_path('views');
+        $directory = new \RecursiveDirectoryIterator($viewsPath);
+        $iterator = new \RecursiveIteratorIterator($directory);
+        $bladeFiles = new \RegexIterator($iterator, '/^.+\.blade\.php$/i', \RecursiveRegexIterator::GET_MATCH);
+
+        $matchesFound = 0;
+
+        foreach ($bladeFiles as $file) {
+            $filePath = $file[0];
+            $content = file_get_contents($filePath);
+
+            if (str_contains($content, 'btn-neon-cyan')) {
+                // Find all HTML elements or class attributes with btn-neon-cyan
+                preg_match_all('/class="[^"]*btn-neon-cyan[^"]*"/i', $content, $classMatches);
+                foreach ($classMatches[0] as $classAttr) {
+                    $matchesFound++;
+                    $this->assertStringContainsString(
+                        'text-black',
+                        $classAttr,
+                        "Failed asserting that {$classAttr} in {$filePath} includes text-black"
+                    );
+                }
+            }
+        }
+
+        $this->assertGreaterThan(0, $matchesFound);
+    }
+
     public function test_pages_with_btn_neon_cyan_render_correctly(): void
     {
         $role = Role::firstOrCreate(['name' => 'Marshall']);
@@ -50,11 +80,13 @@ class NeonCyanButtonStylingTest extends TestCase
 
         $response->assertStatus(200);
         $response->assertSee('btn-neon-cyan');
+        $response->assertSee('btn-neon-cyan text-black');
 
         // Test executors index which has .btn-neon-cyan action buttons
         $response = $this->actingAs($user)->get(route('executors.index'));
 
         $response->assertStatus(200);
         $response->assertSee('btn-neon-cyan');
+        $response->assertSee('btn-neon-cyan text-black');
     }
 }

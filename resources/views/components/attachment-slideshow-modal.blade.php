@@ -34,7 +34,7 @@
 
                     <div class="vr bg-secondary mx-1" style="height: 24px;"></div>
 
-                    <a href="#" id="slideshowDownloadBtn" class="btn btn-sm btn-neon-cyan p-1 px-2 text-decoration-none" title="Download File" download>
+                    <a href="#" id="slideshowDownloadBtn" class="btn btn-sm btn-neon-cyan text-black p-1 px-2 text-decoration-none" title="Download File" download>
                         <i class="bi bi-download me-1"></i><span class="d-none d-md-inline small font-rajdhani fw-bold">DOWNLOAD</span>
                     </a>
                     <button type="button" class="btn btn-sm btn-outline-danger p-1 px-2 ms-1" id="slideshowCloseBtn" data-bs-dismiss="modal" title="Close (Esc)">

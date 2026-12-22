@@ -70,7 +70,7 @@
             </div>
 
             <div class="col-12 col-md-4 col-lg-6 d-flex gap-2">
-                <button type="submit" class="btn btn-neon-cyan btn-sm font-rajdhani fw-bold px-3">
+                <button type="submit" class="btn btn-neon-cyan text-black btn-sm font-rajdhani fw-bold px-3">
                     <i class="bi bi-funnel-fill me-1"></i> APPLY FILTER
                 </button>
                 <a href="{{ route('leaderboard.index') }}" class="btn btn-neon-outline btn-sm font-rajdhani fw-bold px-3">

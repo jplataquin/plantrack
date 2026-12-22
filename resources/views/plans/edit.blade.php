@@ -173,7 +173,7 @@
 
                     <div class="d-flex gap-2 mobile-w-100 justify-content-end">
                         <a href="{{ route('plans.show', $plan) }}" class="btn btn-neon-outline flex-fill flex-sm-grow-0 text-center">CANCEL</a>
-                        <button type="submit" class="btn btn-neon-cyan flex-fill flex-sm-grow-0">
+                        <button type="submit" class="btn btn-neon-cyan text-black flex-fill flex-sm-grow-0">
                             <i class="bi bi-check2-circle me-1"></i> UPDATE PLAN
                         </button>
                     </div>

@@ -140,7 +140,7 @@
 
             <!-- Filter Buttons -->
             <div class="col-4 col-sm-6 col-md-1 d-flex gap-1">
-                <button type="submit" class="btn btn-neon-cyan btn-sm w-100 font-rajdhani fw-bold" title="Apply Filters">
+                <button type="submit" class="btn btn-neon-cyan text-black btn-sm w-100 font-rajdhani fw-bold" title="Apply Filters">
                     <i class="bi bi-funnel-fill"></i>
                 </button>
                 @if (request()->hasAny(['search', 'project_id', 'executor_id', 'status']))

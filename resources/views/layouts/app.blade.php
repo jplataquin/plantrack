@@ -243,7 +243,7 @@
                                     </div>
                                 </div>
                                 <div>
-                                    <button class="btn btn-neon-cyan btn-sm d-inline-flex align-items-center gap-2" type="button" onclick="navigator.clipboard.writeText(@json("Email: " . session('created_executor_email') . "\nPassword: " . session('created_executor_password'))); this.innerHTML='<i class=\'bi bi-check-lg\'></i> COPIED!'; setTimeout(() => this.innerHTML='<i class=\'bi bi-clipboard\'></i> COPY CREDENTIALS', 2000);">
+                                    <button class="btn btn-neon-cyan text-black btn-sm d-inline-flex align-items-center gap-2" type="button" onclick="navigator.clipboard.writeText(@json("Email: " . session('created_executor_email') . "\nPassword: " . session('created_executor_password'))); this.innerHTML='<i class=\'bi bi-check-lg\'></i> COPIED!'; setTimeout(() => this.innerHTML='<i class=\'bi bi-clipboard\'></i> COPY CREDENTIALS', 2000);">
                                         <i class="bi bi-clipboard"></i> COPY CREDENTIALS
                                     </button>
                                 </div>

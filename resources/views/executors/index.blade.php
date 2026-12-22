@@ -12,7 +12,7 @@
     </div>
     <div class="d-flex flex-wrap gap-2">
         @if ($isMarshall)
-            <a href="{{ route('executors.create') }}" class="btn btn-neon-cyan mobile-w-100 d-inline-flex align-items-center justify-content-center gap-2">
+            <a href="{{ route('executors.create') }}" class="btn btn-neon-cyan text-black mobile-w-100 d-inline-flex align-items-center justify-content-center gap-2">
                 <i class="bi bi-person-plus-fill"></i>
                 <span>NEW EXECUTOR</span>
             </a>
@@ -91,7 +91,7 @@
                 </div>
             </div>
             <div class="col-12 col-md-3 col-lg-2 d-flex">
-                <button type="submit" class="btn btn-neon-cyan w-100">
+                <button type="submit" class="btn btn-neon-cyan text-black w-100">
                     <i class="bi bi-search me-1"></i> SEARCH
                 </button>
                 @if (request()->filled('search'))
@@ -188,7 +188,7 @@
 
                 <!-- Footer Card Actions with VIEW ALL PLAN RECORDS Button -->
                 <div class="pt-3 border-top border-secondary">
-                    <a href="{{ route('executors.show', $executor) }}" class="btn btn-neon-cyan w-100 font-rajdhani fw-bold d-flex align-items-center justify-content-center gap-2">
+                    <a href="{{ route('executors.show', $executor) }}" class="btn btn-neon-cyan text-black w-100 font-rajdhani fw-bold d-flex align-items-center justify-content-center gap-2">
                         <i class="bi bi-kanban fs-6"></i>
                         <span>VIEW ALL PLAN RECORDS ({{ $plansCount }})</span>
                     </a>

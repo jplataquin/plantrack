@@ -242,8 +242,14 @@ body.retro-neon {
 }
 
 .btn-neon-cyan,
+button.btn-neon-cyan,
+a.btn-neon-cyan,
 .retro-neon .btn-neon-cyan,
-body.retro-neon .btn-neon-cyan {
+.retro-neon button.btn-neon-cyan,
+.retro-neon a.btn-neon-cyan,
+body.retro-neon .btn-neon-cyan,
+body.retro-neon button.btn-neon-cyan,
+body.retro-neon a.btn-neon-cyan {
     --bs-btn-color: #000000;
     --bs-btn-hover-color: #000000;
     --bs-btn-active-color: #000000;
@@ -278,30 +284,66 @@ body.retro-neon .btn-neon-cyan {
     strong,
     em,
     b,
+    div,
+    p,
+    a,
+    .btn-text,
+    .small,
     .text-dark,
     .text-muted,
     .text-white,
     .text-light,
-    .text-secondary {
+    .text-secondary,
+    .text-black {
         color: #000000 !important;
     }
 }
 
 .btn-neon-cyan:hover,
+button.btn-neon-cyan:hover,
+a.btn-neon-cyan:hover,
 .btn-neon-cyan:focus,
+button.btn-neon-cyan:focus,
+a.btn-neon-cyan:focus,
 .btn-neon-cyan:focus-visible,
+button.btn-neon-cyan:focus-visible,
+a.btn-neon-cyan:focus-visible,
 .btn-neon-cyan:active,
+button.btn-neon-cyan:active,
+a.btn-neon-cyan:active,
 .btn-neon-cyan.active,
+button.btn-neon-cyan.active,
+a.btn-neon-cyan.active,
 .retro-neon .btn-neon-cyan:hover,
+.retro-neon button.btn-neon-cyan:hover,
+.retro-neon a.btn-neon-cyan:hover,
 .retro-neon .btn-neon-cyan:focus,
+.retro-neon button.btn-neon-cyan:focus,
+.retro-neon a.btn-neon-cyan:focus,
 .retro-neon .btn-neon-cyan:focus-visible,
+.retro-neon button.btn-neon-cyan:focus-visible,
+.retro-neon a.btn-neon-cyan:focus-visible,
 .retro-neon .btn-neon-cyan:active,
+.retro-neon button.btn-neon-cyan:active,
+.retro-neon a.btn-neon-cyan:active,
 .retro-neon .btn-neon-cyan.active,
+.retro-neon button.btn-neon-cyan.active,
+.retro-neon a.btn-neon-cyan.active,
 body.retro-neon .btn-neon-cyan:hover,
+body.retro-neon button.btn-neon-cyan:hover,
+body.retro-neon a.btn-neon-cyan:hover,
 body.retro-neon .btn-neon-cyan:focus,
+body.retro-neon button.btn-neon-cyan:focus,
+body.retro-neon a.btn-neon-cyan:focus,
 body.retro-neon .btn-neon-cyan:focus-visible,
+body.retro-neon button.btn-neon-cyan:focus-visible,
+body.retro-neon a.btn-neon-cyan:focus-visible,
 body.retro-neon .btn-neon-cyan:active,
-body.retro-neon .btn-neon-cyan.active {
+body.retro-neon button.btn-neon-cyan:active,
+body.retro-neon a.btn-neon-cyan:active,
+body.retro-neon .btn-neon-cyan.active,
+body.retro-neon button.btn-neon-cyan.active,
+body.retro-neon a.btn-neon-cyan.active {
     background: #33f3ff !important;
     color: #000000 !important;
     box-shadow: 0 0 25px rgba(0, 240, 255, 0.8);
@@ -315,21 +357,39 @@ body.retro-neon .btn-neon-cyan.active {
     strong,
     em,
     b,
+    div,
+    p,
+    a,
+    .btn-text,
+    .small,
     .text-dark,
     .text-muted,
     .text-white,
     .text-light,
-    .text-secondary {
+    .text-secondary,
+    .text-black {
         color: #000000 !important;
     }
 }
 
 .btn-neon-cyan:disabled,
+button.btn-neon-cyan:disabled,
+a.btn-neon-cyan:disabled,
 .btn-neon-cyan.disabled,
+button.btn-neon-cyan.disabled,
+a.btn-neon-cyan.disabled,
 .retro-neon .btn-neon-cyan:disabled,
+.retro-neon button.btn-neon-cyan:disabled,
+.retro-neon a.btn-neon-cyan:disabled,
 .retro-neon .btn-neon-cyan.disabled,
+.retro-neon button.btn-neon-cyan.disabled,
+.retro-neon a.btn-neon-cyan.disabled,
 body.retro-neon .btn-neon-cyan:disabled,
-body.retro-neon .btn-neon-cyan.disabled {
+body.retro-neon button.btn-neon-cyan:disabled,
+body.retro-neon a.btn-neon-cyan:disabled,
+body.retro-neon .btn-neon-cyan.disabled,
+body.retro-neon button.btn-neon-cyan.disabled,
+body.retro-neon a.btn-neon-cyan.disabled {
     background: #00c4d4 !important;
     color: #000000 !important;
     opacity: 0.65;
@@ -345,11 +405,17 @@ body.retro-neon .btn-neon-cyan.disabled {
     strong,
     em,
     b,
+    div,
+    p,
+    a,
+    .btn-text,
+    .small,
     .text-dark,
     .text-muted,
     .text-white,
     .text-light,
-    .text-secondary {
+    .text-secondary,
+    .text-black {
         color: #000000 !important;
     }
 }

@@ -100,7 +100,7 @@
                             </div>
                         @endif
                         @if ($isOwnProfile || Auth::user()->hasAnyRole(['Marshall', 'Admin']))
-                        <button type="button" class="btn btn-neon-cyan rounded-circle position-absolute bottom-0 end-0 p-0 d-flex align-items-center justify-content-center shadow open-avatar-modal-btn" style="width: 32px; height: 32px; border: 2px solid #120f24;" data-bs-toggle="modal" data-bs-target="#profilePictureModal" data-user-id="{{ $user->id }}" data-user-name="{{ $user->name }}" title="Update Profile Picture (Zoom & Crop)">
+                        <button type="button" class="btn btn-neon-cyan text-black rounded-circle position-absolute bottom-0 end-0 p-0 d-flex align-items-center justify-content-center shadow open-avatar-modal-btn" style="width: 32px; height: 32px; border: 2px solid #120f24;" data-bs-toggle="modal" data-bs-target="#profilePictureModal" data-user-id="{{ $user->id }}" data-user-name="{{ $user->name }}" title="Update Profile Picture (Zoom & Crop)">
                             <i class="bi bi-camera-fill fs-6"></i>
                         </button>
                         @endif
@@ -247,7 +247,7 @@
                         </div>
 
                         <div class="d-flex justify-content-end">
-                            <button type="submit" class="btn btn-neon-cyan px-4 font-rajdhani fw-bold">
+                            <button type="submit" class="btn btn-neon-cyan text-black px-4 font-rajdhani fw-bold">
                                 <i class="bi bi-check2-circle me-1"></i> SAVE PROFILE CHANGES
                             </button>
                         </div>
@@ -313,7 +313,7 @@
                             </div>
                         </div>
                         @if (Auth::user()->hasAnyRole(['Marshall', 'Admin']) && $isExecutor)
-                            <a href="{{ route('plans.create', ['executor_id' => $user->id]) }}" class="btn btn-neon-cyan btn-sm font-rajdhani fw-bold">
+                            <a href="{{ route('plans.create', ['executor_id' => $user->id]) }}" class="btn btn-neon-cyan text-black btn-sm font-rajdhani fw-bold">
                                 <i class="bi bi-plus-lg me-1"></i> CREATE PLAN FOR OPERATIVE
                             </a>
                         @endif

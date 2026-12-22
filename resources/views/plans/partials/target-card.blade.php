@@ -107,7 +107,7 @@
                 </div>
                 <div class="modal-footer border-top border-secondary py-2 px-3 d-flex justify-content-between">
                     <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                    <button type="submit" class="btn btn-sm btn-neon-cyan px-3 font-rajdhani fw-bold">SAVE ACTUAL</button>
+                    <button type="submit" class="btn btn-sm btn-neon-cyan text-black px-3 font-rajdhani fw-bold">SAVE ACTUAL</button>
                 </div>
             </div>
         </form>
@@ -155,7 +155,7 @@
                     </div>
                     <div class="modal-footer border-top border-secondary">
                         <button type="button" class="btn btn-neon-outline" data-bs-dismiss="modal">Cancel</button>
-                        <button type="submit" class="btn btn-neon-cyan">Update Target</button>
+                        <button type="submit" class="btn btn-neon-cyan text-black">Update Target</button>
                     </div>
                 </div>
             </form>
@@ -346,7 +346,7 @@
                                 </label>
                                 <div class="d-flex align-items-center gap-2">
                                     <small class="text-muted d-none d-sm-inline font-monospace" style="font-size: 0.75rem;">Ctrl+Enter to post</small>
-                                    <button type="submit" class="btn btn-neon-cyan px-4 font-rajdhani fw-bold">
+                                    <button type="submit" class="btn btn-neon-cyan text-black px-4 font-rajdhani fw-bold">
                                         <i class="bi bi-send-fill me-1"></i> POST REMARK
                                     </button>
                                 </div>

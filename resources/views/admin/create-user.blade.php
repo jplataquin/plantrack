@@ -170,7 +170,7 @@ function updateRoleStyling(role) {
     } else {
         cardExecutor.style.borderColor = '#00f0ff';
         cardMarshall.style.borderColor = 'rgba(255, 255, 255, 0.15)';
-        submitBtn.className = 'btn btn-neon-cyan font-orbitron fw-bold px-4';
+        submitBtn.className = 'btn btn-neon-cyan text-black font-orbitron fw-bold px-4';
         submitBtn.innerHTML = '<i class="bi bi-lightning-charge-fill me-1"></i> PROVISION EXECUTOR';
     }
 }

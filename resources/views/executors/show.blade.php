@@ -272,7 +272,7 @@
                         <!-- Right: Action Buttons -->
                         <div class="col-12 col-md-5 col-xl-3 text-xl-end">
                             <div class="d-flex flex-column flex-sm-row flex-xl-column gap-2 justify-content-xl-end">
-                                <a href="{{ route('plans.show', $plan) }}" class="btn btn-neon-cyan fw-bold d-flex align-items-center justify-content-center gap-2">
+                                <a href="{{ route('plans.show', $plan) }}" class="btn btn-neon-cyan text-black fw-bold d-flex align-items-center justify-content-center gap-2">
                                     <i class="bi bi-eye-fill"></i>
                                     <span>OPEN PLAN</span>
                                 </a>

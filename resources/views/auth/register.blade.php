@@ -51,7 +51,7 @@
                     <input id="password-confirm" type="password" class="form-control" name="password_confirmation" required autocomplete="new-password">
                 </div>
 
-                <button type="submit" class="btn btn-neon-cyan w-100 py-2 font-rajdhani fw-bold fs-6">
+                <button type="submit" class="btn btn-neon-cyan text-black w-100 py-2 font-rajdhani fw-bold fs-6">
                     <i class="bi bi-person-check-fill me-2"></i> INITIALIZE ACCOUNT
                 </button>
             </form>

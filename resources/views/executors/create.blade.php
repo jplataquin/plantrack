@@ -85,7 +85,7 @@
 
                 <div class="d-flex flex-column flex-sm-row justify-content-end gap-2 pt-3 border-top border-secondary">
                     <a href="{{ route('executors.index') }}" class="btn btn-neon-outline text-center">CANCEL</a>
-                    <button type="submit" class="btn btn-neon-cyan">
+                    <button type="submit" class="btn btn-neon-cyan text-black">
                         <i class="bi bi-person-plus-fill me-1"></i> PROVISION EXECUTOR ACCOUNT
                     </button>
                 </div>

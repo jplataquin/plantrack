@@ -154,7 +154,7 @@
                     <a href="{{ route('admin.index') }}" class="btn btn-outline-secondary font-rajdhani fw-bold px-4">
                         CANCEL
                     </a>
-                    <button type="submit" class="btn btn-neon-cyan font-orbitron fw-bold px-4" id="submitBtn">
+                    <button type="submit" class="btn btn-neon-cyan text-black font-orbitron fw-bold px-4" id="submitBtn">
                         <i class="bi bi-check2-circle me-1"></i> UPDATE OPERATIVE PROFILE
                     </button>
                 </div>

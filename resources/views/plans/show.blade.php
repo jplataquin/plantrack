@@ -286,7 +286,7 @@
                         <i class="bi bi-bullseye text-neon-cyan me-2"></i>TARGETS & OBJECTIVES
                     </h5>
                     @if ($isMarshall)
-                        <button type="button" class="btn btn-neon-cyan btn-sm" data-bs-toggle="modal" data-bs-target="#addTargetModal">
+                        <button type="button" class="btn btn-neon-cyan text-black btn-sm" data-bs-toggle="modal" data-bs-target="#addTargetModal">
                             <i class="bi bi-plus-lg me-1"></i> ADD TARGET
                         </button>
                     @endif
@@ -302,7 +302,7 @@
                                 <h5 class="text-white font-orbitron">NO TARGETS CONFIGURED</h5>
                                 <p class="small mb-3">Add targets and objective goals for the executor.</p>
                                 <div>
-                                    <button type="button" class="btn btn-neon-cyan btn-sm" data-bs-toggle="modal" data-bs-target="#addTargetModal">
+                                    <button type="button" class="btn btn-neon-cyan text-black btn-sm" data-bs-toggle="modal" data-bs-target="#addTargetModal">
                                         Add First Target
                                     </button>
                                 </div>
@@ -461,7 +461,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-neon-outline" data-bs-dismiss="modal">Cancel</button>
-                    <button type="submit" class="btn btn-neon-cyan" id="addTargetSubmitBtn">
+                    <button type="submit" class="btn btn-neon-cyan text-black" id="addTargetSubmitBtn">
                         <span class="spinner-border spinner-border-sm me-1 d-none" role="status" aria-hidden="true"></span>
                         <span class="btn-text">Save Target</span>
                     </button>
@@ -692,7 +692,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-neon-outline" data-bs-dismiss="modal">Cancel</button>
-                    <button type="submit" class="btn btn-neon-cyan" id="saveWeightsBtn">
+                    <button type="submit" class="btn btn-neon-cyan text-black" id="saveWeightsBtn">
                         <span class="spinner-border spinner-border-sm me-1 d-none" role="status" aria-hidden="true"></span>
                         <span class="btn-text">Update Weights</span>
                     </button>

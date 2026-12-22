@@ -81,7 +81,7 @@
                 </button>
                 <div class="d-flex gap-2">
                     <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                    <button type="button" class="btn btn-sm btn-neon-cyan px-3 font-rajdhani fw-bold" id="avatarSaveBtn" disabled>
+                    <button type="button" class="btn btn-sm btn-neon-cyan text-black px-3 font-rajdhani fw-bold" id="avatarSaveBtn" disabled>
                         <i class="bi bi-crop me-1"></i> CROP &amp; UPLOAD
                     </button>
                 </div>
