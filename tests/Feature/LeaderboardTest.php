@@ -490,6 +490,9 @@ class LeaderboardTest extends TestCase
         $response->assertSee('LEADERBOARD RANKING METHODOLOGY: BAYESIAN WEIGHTED AVERAGE');
         $response->assertSee('Bayesian Score = [ (n &times; Raw Avg) + (C &times; Baseline Avg) ] / (n + C)', false);
         $response->assertSee('Baseline Confidence (C): 5 Plans');
+        $response->assertSee('n [Personal]:');
+        $response->assertSee('Raw Avg [Personal]:');
+        $response->assertSee('C (5) [Overall]:');
         $response->assertSee('SCORE (BAYESIAN)');
     }
 }

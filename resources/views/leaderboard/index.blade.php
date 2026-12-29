@@ -122,14 +122,11 @@
                 Bayesian Score = [ (n &times; Raw Avg) + (C &times; Baseline Avg) ] / (n + C)
             </code>
         </div>
-        <div class="small text-muted font-rajdhani d-flex flex-wrap gap-x-4 gap-y-1 align-items-center" style="font-size: 0.8rem;">
-            <span><strong class="text-white">n:</strong> Completed closed plans count for operative</span>
-            <span class="d-none d-sm-inline">&bull;</span>
-            <span><strong class="text-white">Raw Avg:</strong> Unweighted arithmetic mean score across operative's closed plans</span>
-            <span class="d-none d-sm-inline">&bull;</span>
-            <span><strong class="text-white">C ({{ $confidenceConstant }}):</strong> Baseline confidence threshold constant</span>
-            <span class="d-none d-sm-inline">&bull;</span>
-            <span><strong class="text-white">Baseline Avg ({{ number_format($globalAverageScore, 1) }}%):</strong> System-wide mean score across qualifying closed plans</span>
+        <div class="small text-muted font-rajdhani d-flex flex-column gap-1" style="font-size: 0.82rem;">
+            <div>&bull; <strong class="text-white">n [Personal]:</strong> Number of closed plans finished by this specific executor.</div>
+            <div>&bull; <strong class="text-white">Raw Avg [Personal]:</strong> Simple average score earned on this specific executor's closed plans.</div>
+            <div>&bull; <strong class="text-white">C ({{ $confidenceConstant }}) [Overall]:</strong> Fixed baseline buffer of {{ $confidenceConstant }} invisible plans applied to everyone to prevent luck from skewing rank.</div>
+            <div>&bull; <strong class="text-white">Baseline Avg ({{ number_format($globalAverageScore, 1) }}%) [Overall]:</strong> Average score of all closed plans across the entire company.</div>
         </div>
     </div>
 
