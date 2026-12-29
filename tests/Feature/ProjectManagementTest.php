@@ -275,6 +275,8 @@ class ProjectManagementTest extends TestCase
             'project_id' => $project->id,
             'start_date' => now()->toDateString(),
             'end_date' => now()->addDays(5)->toDateString(),
+            'target_description' => 'Titan primary objective',
+            'target_quantity' => '100',
         ]);
 
         $response->assertRedirect();
@@ -294,6 +296,8 @@ class ProjectManagementTest extends TestCase
             'project_id' => '',
             'start_date' => now()->toDateString(),
             'end_date' => now()->addDays(5)->toDateString(),
+            'target_description' => 'Standalone primary objective',
+            'target_quantity' => '50',
         ]);
 
         $response->assertRedirect();
@@ -313,6 +317,8 @@ class ProjectManagementTest extends TestCase
             'project_id' => $deactiveProject->id,
             'start_date' => now()->toDateString(),
             'end_date' => now()->addDays(5)->toDateString(),
+            'target_description' => 'Objective for invalid project plan',
+            'target_quantity' => '10',
         ]);
 
         $response->assertSessionHasErrors(['project_id']);
@@ -329,6 +335,8 @@ class ProjectManagementTest extends TestCase
             'project_id' => $project->id,
             'start_date' => now()->toDateString(),
             'end_date' => now()->addDays(5)->toDateString(),
+            'target_description' => 'Objective for soft-deleted project plan',
+            'target_quantity' => '10',
         ]);
 
         $response->assertSessionHasErrors(['project_id']);
@@ -344,6 +352,8 @@ class ProjectManagementTest extends TestCase
             'project_id' => $project->id,
             'start_date' => now()->toDateString(),
             'end_date' => now()->addDays(5)->toDateString(),
+            'target_description' => 'Executor objective',
+            'target_quantity' => '25',
         ]);
 
         $response->assertRedirect();

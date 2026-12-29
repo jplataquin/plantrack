@@ -1,6 +1,74 @@
 @extends('layouts.app')
 
 @section('content')
+<style>
+    @media print {
+        .d-print-none, .navbar, footer {
+            display: none !important;
+        }
+        body {
+            background: #ffffff !important;
+            color: #000000 !important;
+        }
+        .container {
+            max-width: 100% !important;
+            width: 100% !important;
+            padding: 0 !important;
+        }
+        .card {
+            background: #ffffff !important;
+            border: 1px solid #cbd5e1 !important;
+            color: #000000 !important;
+            box-shadow: none !important;
+        }
+        .text-white, .font-orbitron, .font-rajdhani {
+            color: #000000 !important;
+        }
+        .text-muted {
+            color: #64748b !important;
+        }
+        .table {
+            color: #000000 !important;
+        }
+        .table th {
+            color: #334155 !important;
+            border-bottom: 2px solid #cbd5e1 !important;
+        }
+        .table td {
+            color: #000000 !important;
+            border-bottom: 1px solid #e2e8f0 !important;
+        }
+        .badge {
+            border: 1px solid #64748b !important;
+            color: #000000 !important;
+            background: #f1f5f9 !important;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+        .progress {
+            background-color: #e2e8f0 !important;
+            border: 1px solid #cbd5e1 !important;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+        .progress-bar {
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+        .formula-print-card {
+            background: #f8fafc !important;
+            border: 2px solid #0284c7 !important;
+            color: #000000 !important;
+            page-break-inside: avoid;
+        }
+        .formula-print-card code {
+            color: #0369a1 !important;
+            background: #e0f2fe !important;
+            border: 1px solid #bae6fd !important;
+        }
+    }
+</style>
+
 <div class="container py-3 py-md-4">
     <!-- Header Bar -->
     <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4 pb-3 border-bottom border-secondary">
@@ -12,11 +80,15 @@
             </div>
             <h2 class="font-orbitron fw-bold text-white mb-0">OPERATIVE LEADERBOARD</h2>
             <p class="text-muted small mb-0">
-                Score performance rankings calculated strictly across Plan Records with status <strong>CLOSE</strong>.
+                Score performance rankings calculated using a <strong>Bayesian weighted average</strong> across Plan Records with status <strong>CLOSE</strong>.
             </p>
         </div>
 
-        <div class="d-flex align-items-center gap-2">
+        <div class="d-flex align-items-center gap-2 d-print-none">
+            <button type="button" onclick="window.print()" class="btn btn-neon-cyan text-black btn-sm font-rajdhani fw-bold d-inline-flex align-items-center gap-2" title="Print Leaderboard Report">
+                <i class="bi bi-printer-fill"></i>
+                <span>PRINT</span>
+            </button>
             <a href="{{ route('executors.index') }}" class="btn btn-neon-outline btn-sm font-rajdhani fw-bold d-inline-flex align-items-center gap-2">
                 <i class="bi bi-people-fill"></i>
                 <span>EXECUTORS DIRECTORY</span>
@@ -28,8 +100,41 @@
         </div>
     </div>
 
+    <!-- Bayesian Scoring Formula Banner (Prominent in Print View & UI) -->
+    <div class="card p-3 mb-4 formula-print-card" style="background: #120f24; border: 1px solid rgba(0, 240, 255, 0.35);">
+        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mb-2 pb-2 border-bottom border-secondary">
+            <div class="d-flex align-items-center gap-2">
+                <i class="bi bi-calculator-fill text-neon-cyan fs-5"></i>
+                <h6 class="font-orbitron text-white mb-0 fw-bold">LEADERBOARD RANKING METHODOLOGY: BAYESIAN WEIGHTED AVERAGE</h6>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+                <span class="badge" style="background: rgba(0, 240, 255, 0.15); color: #00f0ff; border: 1px solid rgba(0, 240, 255, 0.3); font-size: 0.78rem;">
+                    Baseline Confidence (C): {{ $confidenceConstant }} Plans
+                </span>
+                <span class="badge" style="background: rgba(0, 255, 136, 0.15); color: #00ff88; border: 1px solid rgba(0, 255, 136, 0.4); font-size: 0.78rem;">
+                    Global Baseline (m): {{ number_format($globalAverageScore, 1) }}%
+                </span>
+            </div>
+        </div>
+        <div class="small font-rajdhani mb-2">
+            <span class="text-muted text-uppercase fw-bold">Formula Applied:</span>
+            <code class="px-2 py-1 rounded text-neon-cyan fw-bold d-inline-block ms-1" style="background: rgba(0, 0, 0, 0.4); border: 1px solid rgba(0, 240, 255, 0.3); font-size: 0.95rem;">
+                Bayesian Score = [ (n &times; Raw Avg) + (C &times; Baseline Avg) ] / (n + C)
+            </code>
+        </div>
+        <div class="small text-muted font-rajdhani d-flex flex-wrap gap-x-4 gap-y-1 align-items-center" style="font-size: 0.8rem;">
+            <span><strong class="text-white">n:</strong> Completed closed plans count for operative</span>
+            <span class="d-none d-sm-inline">&bull;</span>
+            <span><strong class="text-white">Raw Avg:</strong> Unweighted arithmetic mean score across operative's closed plans</span>
+            <span class="d-none d-sm-inline">&bull;</span>
+            <span><strong class="text-white">C ({{ $confidenceConstant }}):</strong> Baseline confidence threshold constant</span>
+            <span class="d-none d-sm-inline">&bull;</span>
+            <span><strong class="text-white">Baseline Avg ({{ number_format($globalAverageScore, 1) }}%):</strong> System-wide mean score across qualifying closed plans</span>
+        </div>
+    </div>
+
     <!-- Date Filters Card -->
-    <div class="card p-3 p-md-4 mb-4" style="background: #120f24; border: 1px solid rgba(0, 240, 255, 0.3);">
+    <div class="card p-3 p-md-4 mb-4 d-print-none" style="background: #120f24; border: 1px solid rgba(0, 240, 255, 0.3);">
         <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-3 pb-2 border-bottom border-secondary">
             <div class="d-flex align-items-center gap-2">
                 <i class="bi bi-calendar-range text-neon-cyan fs-5"></i>
@@ -86,6 +191,19 @@
         </div>
     </div>
 
+    <!-- Print Header Summary (Visible in Print View Only) -->
+    <div class="d-none d-print-block mb-3 p-2 border rounded" style="background: #f8fafc; border-color: #cbd5e1 !important;">
+        <div class="d-flex justify-content-between align-items-center">
+            <span class="small font-rajdhani fw-bold text-uppercase">
+                <strong>Evaluation Timeline:</strong>
+                {{ empty($from) && empty($to) ? 'All-Time Records' : ($from ?: 'Earliest') . ' to ' . ($to ?: 'Latest') }}
+            </span>
+            <span class="small font-rajdhani text-muted">
+                Printed: {{ now()->format('Y-m-d H:i') }}
+            </span>
+        </div>
+    </div>
+
     <!-- Top 3 Podium (Shown if >= 2 executors) -->
     @if ($leaderboard->count() >= 2)
         <div class="card p-4 mb-4" style="background: #120f24; border: 1px solid rgba(255, 230, 0, 0.25);">
@@ -93,7 +211,7 @@
                 <i class="bi bi-award-fill text-neon-yellow fs-4"></i>
                 <div>
                     <h5 class="font-orbitron text-white mb-0">HONOR ROLL PODIUM</h5>
-                    <small class="text-muted">Top performing field operatives for the active evaluation timeline</small>
+                    <small class="text-muted">Top performing field operatives ranked by Bayesian weighted performance</small>
                 </div>
             </div>
 
@@ -122,8 +240,11 @@
                                     {{ $p2['executor']->name }}
                                 </a>
                             </h5>
-                            <div class="font-orbitron fw-bold fs-4 text-neon-cyan mb-1">
-                                {{ number_format($p2['average_score'], 1) }}%
+                            <div class="font-orbitron fw-bold fs-4 text-neon-cyan mb-0">
+                                {{ number_format($p2['bayesian_score'], 1) }}%
+                            </div>
+                            <div class="text-muted small font-rajdhani mb-2" style="font-size: 0.75rem;">
+                                Raw: {{ number_format($p2['average_score'], 1) }}%
                             </div>
                             <small class="badge bg-secondary bg-opacity-25 text-light font-rajdhani">
                                 {{ $p2['closed_plans_count'] }} Closed {{ Str::plural('Plan', $p2['closed_plans_count']) }}
@@ -156,8 +277,11 @@
                                     {{ $p1['executor']->name }}
                                 </a>
                             </h4>
-                            <div class="font-orbitron fw-bold display-6 text-neon-yellow mb-1">
-                                {{ number_format($p1['average_score'], 1) }}%
+                            <div class="font-orbitron fw-bold display-6 text-neon-yellow mb-0">
+                                {{ number_format($p1['bayesian_score'], 1) }}%
+                            </div>
+                            <div class="text-muted small font-rajdhani mb-2" style="font-size: 0.78rem;">
+                                Raw: {{ number_format($p1['average_score'], 1) }}%
                             </div>
                             <span class="badge" style="background: rgba(255, 230, 0, 0.2); color: #ffe600; border: 1px solid #ffe600; font-size: 0.75rem;">
                                 {{ $p1['closed_plans_count'] }} Closed {{ Str::plural('Plan', $p1['closed_plans_count']) }}
@@ -190,8 +314,11 @@
                                     {{ $p3['executor']->name }}
                                 </a>
                             </h5>
-                            <div class="font-orbitron fw-bold fs-4 text-neon-orange mb-1">
-                                {{ number_format($p3['average_score'], 1) }}%
+                            <div class="font-orbitron fw-bold fs-4 text-neon-orange mb-0">
+                                {{ number_format($p3['bayesian_score'], 1) }}%
+                            </div>
+                            <div class="text-muted small font-rajdhani mb-2" style="font-size: 0.75rem;">
+                                Raw: {{ number_format($p3['average_score'], 1) }}%
                             </div>
                             <small class="badge bg-secondary bg-opacity-25 text-light font-rajdhani">
                                 {{ $p3['closed_plans_count'] }} Closed {{ Str::plural('Plan', $p3['closed_plans_count']) }}
@@ -210,7 +337,7 @@
                 <i class="bi bi-table text-neon-cyan fs-4"></i>
                 <div>
                     <h5 class="font-orbitron text-white mb-0">OPERATIVES SCORE PERFORMANCE RANKINGS</h5>
-                    <small class="text-muted">Ranked by average evaluation score descending across qualifying closed plans</small>
+                    <small class="text-muted">Ranked by Bayesian weighted score across qualifying closed plans</small>
                 </div>
             </div>
             <span class="badge" style="background: rgba(0, 240, 255, 0.15); color: #00f0ff; border: 1px solid rgba(0, 240, 255, 0.3);">
@@ -225,9 +352,12 @@
                         <th class="ps-3 text-center" style="width: 80px;">RANK</th>
                         <th>FIELD EXECUTOR</th>
                         <th class="text-center" style="width: 140px;">CLOSED PLANS</th>
-                        <th style="min-width: 220px;">SCORE PERFORMANCE</th>
+                        <th style="min-width: 220px;">
+                            SCORE (BAYESIAN)
+                            <i class="bi bi-info-circle text-neon-cyan ms-1 d-print-none" title="Score weighted via Bayesian average against baseline constant of {{ $confidenceConstant }} plans at {{ number_format($globalAverageScore, 1) }}% platform average."></i>
+                        </th>
                         <th class="text-center d-none d-md-table-cell" style="width: 140px;">SCORE RANGE</th>
-                        <th class="pe-3 text-end" style="width: 160px;">ACTIONS</th>
+                        <th class="pe-3 text-end d-print-none" style="width: 160px;">ACTIONS</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -235,6 +365,7 @@
                         @php
                             $exec = $row['executor'];
                             $rank = $row['rank'];
+                            $bayesianScore = $row['bayesian_score'];
                             $avgScore = $row['average_score'];
                             $closedCount = $row['closed_plans_count'];
                         @endphp
@@ -304,15 +435,22 @@
                             <!-- Score Performance -->
                             <td>
                                 <div class="d-flex justify-content-between align-items-center mb-1">
-                                    <strong class="font-orbitron {{ $avgScore >= 80 ? 'text-neon-green' : ($avgScore >= 60 ? 'text-neon-yellow' : ($closedCount > 0 ? 'text-neon-pink' : 'text-muted')) }}" style="font-size: 1.05rem;">
-                                        {{ number_format($avgScore, 1) }}%
-                                    </strong>
+                                    <div>
+                                        <strong class="font-orbitron {{ $bayesianScore >= 80 ? 'text-neon-green' : ($bayesianScore >= 60 ? 'text-neon-yellow' : ($closedCount > 0 ? 'text-neon-pink' : 'text-muted')) }}" style="font-size: 1.05rem;">
+                                            {{ number_format($bayesianScore, 1) }}%
+                                        </strong>
+                                        @if ($closedCount > 0)
+                                            <span class="text-muted font-rajdhani ms-1" style="font-size: 0.75rem;" title="Raw Average Score">
+                                                (Raw: {{ number_format($avgScore, 1) }}%)
+                                            </span>
+                                        @endif
+                                    </div>
                                     <small class="text-muted font-rajdhani" style="font-size: 0.72rem;">
-                                        @if ($avgScore >= 90)
+                                        @if ($bayesianScore >= 90)
                                             <span class="text-neon-green fw-bold">EXEMPLARY</span>
-                                        @elseif ($avgScore >= 75)
+                                        @elseif ($bayesianScore >= 75)
                                             <span class="text-neon-cyan fw-bold">SUPERIOR</span>
-                                        @elseif ($avgScore >= 60)
+                                        @elseif ($bayesianScore >= 60)
                                             <span class="text-neon-yellow fw-bold">ACCEPTABLE</span>
                                         @elseif ($closedCount > 0)
                                             <span class="text-neon-pink fw-bold">SUBSTANDARD</span>
@@ -322,10 +460,10 @@
                                     </small>
                                 </div>
                                 <div class="progress" style="height: 6px; background-color: rgba(255, 255, 255, 0.1); border-radius: 3px;">
-                                    <div class="progress-bar {{ $avgScore >= 80 ? 'bg-success' : ($avgScore >= 60 ? 'bg-warning' : 'bg-danger') }}"
+                                    <div class="progress-bar {{ $bayesianScore >= 80 ? 'bg-success' : ($bayesianScore >= 60 ? 'bg-warning' : 'bg-danger') }}"
                                          role="progressbar"
-                                         style="width: {{ min(100, max(0, $avgScore)) }}%;"
-                                         aria-valuenow="{{ $avgScore }}"
+                                         style="width: {{ min(100, max(0, $bayesianScore)) }}%;"
+                                         aria-valuenow="{{ $bayesianScore }}"
                                          aria-valuemin="0"
                                          aria-valuemax="100">
                                     </div>
@@ -344,7 +482,7 @@
                             </td>
 
                             <!-- Action Buttons -->
-                            <td class="pe-3 text-end">
+                            <td class="pe-3 text-end d-print-none">
                                 <div class="d-inline-flex gap-2 justify-content-end">
                                     <a href="{{ route('profile.show', $exec) }}" class="btn btn-neon-outline btn-sm font-rajdhani fw-bold d-inline-flex align-items-center justify-content-center p-1 px-2" style="width: 85px;" title="View Operative Profile">
                                         <i class="bi bi-person-badge me-1"></i>

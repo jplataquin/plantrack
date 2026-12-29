@@ -50,6 +50,10 @@ class PlanTrackTest extends TestCase
             'executor_id' => $this->executor->id,
             'start_date' => now()->toDateString(),
             'end_date' => now()->addDays(30)->toDateString(),
+            'target_description' => 'Complete core alpha release',
+            'target_quantity' => '100',
+            'target_unit' => 'modules',
+            'target_priority' => 'high',
         ]);
 
         $response->assertRedirect();
@@ -58,6 +62,42 @@ class PlanTrackTest extends TestCase
             'executor_id' => $this->executor->id,
             'status' => 'Open',
         ]);
+
+        $plan = PlanRecord::where('title', 'Alpha Launch Plan')->first();
+        $this->assertNotNull($plan);
+        $this->assertEquals(1, $plan->targetObjectives()->count());
+        $this->assertDatabaseHas('target_objectives', [
+            'plan_record_id' => $plan->id,
+            'description' => 'Complete core alpha release',
+            'quantity' => '100',
+            'unit' => 'modules',
+            'priority' => 'high',
+        ]);
+    }
+
+    public function test_creating_a_plan_requires_at_least_one_target_objective_attached(): void
+    {
+        // Missing target data entirely
+        $response = $this->actingAs($this->executor)->post(route('plans.store'), [
+            'description' => 'Plan without any target.',
+            'executor_id' => $this->executor->id,
+            'start_date' => now()->toDateString(),
+            'end_date' => now()->addDays(5)->toDateString(),
+        ]);
+
+        $response->assertSessionHasErrors(['target_description', 'target_quantity']);
+        $this->assertEquals(0, PlanRecord::where('description', 'Plan without any target.')->count());
+
+        // Empty targets array
+        $emptyTargetsResponse = $this->actingAs($this->executor)->post(route('plans.store'), [
+            'description' => 'Plan with empty targets array.',
+            'executor_id' => $this->executor->id,
+            'start_date' => now()->toDateString(),
+            'end_date' => now()->addDays(5)->toDateString(),
+            'targets' => [],
+        ]);
+
+        $emptyTargetsResponse->assertSessionHasErrors();
     }
 
     public function test_create_plan_form_defaults_end_date_to_five_days_from_current_date(): void
@@ -67,6 +107,9 @@ class PlanTrackTest extends TestCase
         $response->assertStatus(200);
         $expectedEndDate = date('Y-m-d', strtotime('+5 days'));
         $response->assertSee('name="end_date" value="'.$expectedEndDate.'"', false);
+        $response->assertSee('INITIAL TARGET OBJECTIVE');
+        $response->assertSee('name="target_description"', false);
+        $response->assertSee('name="target_quantity"', false);
     }
 
     public function test_create_and_edit_plan_forms_do_not_contain_title_input(): void
@@ -95,6 +138,8 @@ class PlanTrackTest extends TestCase
             'executor_id' => $this->executor->id,
             'start_date' => now()->toDateString(),
             'end_date' => now()->addDays(5)->toDateString(),
+            'target_description' => 'Initial autonomous target',
+            'target_quantity' => '50',
         ]);
 
         $plan = PlanRecord::latest('id')->first();

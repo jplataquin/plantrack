@@ -86,6 +86,8 @@ class AdminMarshallPrivilegesTest extends TestCase
             'resource_weight' => 30.00,
             'risk_weight' => 15.00,
             'budget_weight' => 15.00,
+            'target_description' => 'Admin initial target',
+            'target_quantity' => '1',
         ]);
 
         $response->assertRedirect();

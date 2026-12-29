@@ -392,4 +392,104 @@ class LeaderboardTest extends TestCase
         $response->assertDontSee('Test Closed Plan Alpha');
         $response->assertDontSee('Qualifying Closed Plans');
     }
+
+    public function test_bayesian_average_ranks_consistent_high_volume_executor_above_single_plan_inflated_executor(): void
+    {
+        // Executor 1 (Alpha) has 1 plan with 95% score (small sample size, artificially high)
+        $alphaPlan = PlanRecord::create([
+            'title' => 'Alpha Single High Plan',
+            'executor_id' => $this->executor1->id,
+            'status' => 'Close',
+            'start_date' => '2026-01-01',
+            'end_date' => '2026-01-30',
+            'target_weight' => 100,
+            'resource_weight' => 0,
+            'risk_weight' => 0,
+            'budget_weight' => 0,
+        ]);
+        // 19 hit, 1 missed = 95%
+        for ($j = 0; $j < 19; $j++) {
+            $alphaPlan->targetObjectives()->create(['description' => "Hit {$j}", 'quantity' => '1', 'status' => 'Hit']);
+        }
+        $alphaPlan->targetObjectives()->create(['description' => 'Missed 1', 'quantity' => '1', 'status' => 'Missed']);
+
+        // Executor 2 (Beta) has 10 plans with 90% score (high volume, proven consistency)
+        for ($i = 1; $i <= 10; $i++) {
+            $betaPlan = PlanRecord::create([
+                'title' => "Beta Plan {$i}",
+                'executor_id' => $this->executor2->id,
+                'status' => 'Close',
+                'start_date' => '2026-01-01',
+                'end_date' => '2026-01-30',
+                'target_weight' => 100,
+                'resource_weight' => 0,
+                'risk_weight' => 0,
+                'budget_weight' => 0,
+            ]);
+            for ($j = 0; $j < 9; $j++) {
+                $betaPlan->targetObjectives()->create(['description' => "Hit {$j}", 'quantity' => '1', 'status' => 'Hit']);
+            }
+            $betaPlan->targetObjectives()->create(['description' => 'Missed 1', 'quantity' => '1', 'status' => 'Missed']);
+        }
+
+        // Executor 3 (Gamma) has 5 plans with 50% score (establishes realistic platform baseline)
+        for ($i = 1; $i <= 5; $i++) {
+            $gammaPlan = PlanRecord::create([
+                'title' => "Gamma Plan {$i}",
+                'executor_id' => $this->executor3->id,
+                'status' => 'Close',
+                'start_date' => '2026-01-01',
+                'end_date' => '2026-01-30',
+                'target_weight' => 100,
+                'resource_weight' => 0,
+                'risk_weight' => 0,
+                'budget_weight' => 0,
+            ]);
+            $gammaPlan->targetObjectives()->create(['description' => 'Hit 1', 'quantity' => '1', 'status' => 'Hit']);
+            $gammaPlan->targetObjectives()->create(['description' => 'Missed 1', 'quantity' => '1', 'status' => 'Missed']);
+        }
+
+        $response = $this->actingAs($this->marshall)->get(route('leaderboard.index'));
+        $response->assertStatus(200);
+
+        $leaderboard = $response->viewData('leaderboard');
+
+        // Verify that raw score of Alpha is 95% and Beta is 90%
+        $alphaData = $leaderboard->firstWhere('executor.id', $this->executor1->id);
+        $betaData = $leaderboard->firstWhere('executor.id', $this->executor2->id);
+
+        $this->assertEquals(95.0, $alphaData['average_score']);
+        $this->assertEquals(90.0, $betaData['average_score']);
+
+        // But due to Bayesian adjustment for volume (C = 3), Beta (rank 1) beats Alpha (rank 2)
+        $this->assertGreaterThan($alphaData['bayesian_score'], $betaData['bayesian_score']);
+        $this->assertEquals(1, $betaData['rank']);
+        $this->assertEquals(2, $alphaData['rank']);
+    }
+
+    public function test_leaderboard_displays_bayesian_formula_and_print_controls(): void
+    {
+        $plan = PlanRecord::create([
+            'title' => 'Formula Test Plan',
+            'executor_id' => $this->executor1->id,
+            'status' => 'Close',
+            'start_date' => '2026-05-01',
+            'end_date' => '2026-05-30',
+        ]);
+        $plan->targetObjectives()->create(['description' => 'T1', 'quantity' => '1', 'status' => 'Hit']);
+
+        $response = $this->actingAs($this->marshall)->get(route('leaderboard.index'));
+
+        $response->assertStatus(200);
+
+        // Print button is present
+        $response->assertSee('window.print()', false);
+        $response->assertSee('PRINT');
+
+        // Formula banner and variables are displayed
+        $response->assertSee('LEADERBOARD RANKING METHODOLOGY: BAYESIAN WEIGHTED AVERAGE');
+        $response->assertSee('Bayesian Score = [ (n &times; Raw Avg) + (C &times; Baseline Avg) ] / (n + C)', false);
+        $response->assertSee('Baseline Confidence (C): 3 Plans');
+        $response->assertSee('SCORE (BAYESIAN)');
+    }
 }

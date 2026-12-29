@@ -7,6 +7,7 @@ use App\Models\Project;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 
@@ -156,6 +157,29 @@ class PlanRecordController extends Controller
             'end_date' => 'required|date|after_or_equal:start_date',
         ];
 
+        // Require at least one target objective attached upon plan creation
+        if ($request->has('targets') && is_array($request->input('targets'))) {
+            $rules['targets'] = 'required|array|min:1';
+            $rules['targets.*.description'] = 'required|string';
+            $rules['targets.*.quantity'] = 'required|string|max:100';
+            $rules['targets.*.unit'] = 'nullable|string|max:50';
+            $rules['targets.*.priority'] = 'nullable|string|in:low,normal,high,critical,Low,Normal,High,Critical';
+        } else {
+            $rules['target_description'] = 'required|string';
+            $rules['target_quantity'] = 'required|string|max:100';
+            $rules['target_unit'] = 'nullable|string|max:50';
+            $rules['target_priority'] = 'nullable|string|in:low,normal,high,critical,Low,Normal,High,Critical';
+        }
+
+        $messages = [
+            'target_description.required' => 'At least one target objective must be attached when creating a plan.',
+            'target_quantity.required' => 'A target objective quantity is required.',
+            'targets.required' => 'At least one target objective must be attached when creating a plan.',
+            'targets.min' => 'At least one target objective must be attached when creating a plan.',
+            'targets.*.description.required' => 'Target objective description is required.',
+            'targets.*.quantity.required' => 'Target objective quantity is required.',
+        ];
+
         if (Auth::user()->hasAnyRole(['Marshall', 'Admin'])) {
             $rules['project_id'] = [
                 'nullable',
@@ -172,7 +196,7 @@ class PlanRecordController extends Controller
             }
         }
 
-        $validated = $request->validate($rules);
+        $validated = $request->validate($rules, $messages);
 
         if (! Auth::user()->hasAnyRole(['Marshall', 'Admin'])) {
             $validated['project_id'] = null;
@@ -196,11 +220,51 @@ class PlanRecordController extends Controller
             }
         }
 
-        $validated['status'] = 'Open';
+        $planData = [
+            'title' => $validated['title'] ?? null,
+            'description' => $validated['description'] ?? null,
+            'executor_id' => $validated['executor_id'],
+            'start_date' => $validated['start_date'],
+            'end_date' => $validated['end_date'],
+            'project_id' => $validated['project_id'] ?? null,
+            'target_weight' => $validated['target_weight'],
+            'resource_weight' => $validated['resource_weight'],
+            'risk_weight' => $validated['risk_weight'],
+            'budget_weight' => $validated['budget_weight'],
+            'status' => 'Open',
+        ];
 
-        $plan = PlanRecord::create($validated);
+        $plan = DB::transaction(function () use ($planData, $validated, $request) {
+            $plan = PlanRecord::create($planData);
 
-        return redirect()->route('plans.show', $plan)->with('success', 'Plan Record created successfully.');
+            if ($request->has('targets') && is_array($request->input('targets'))) {
+                foreach ($validated['targets'] as $targetData) {
+                    $plan->targetObjectives()->create([
+                        'description' => $targetData['description'],
+                        'quantity' => $targetData['quantity'],
+                        'unit' => $targetData['unit'] ?? null,
+                        'priority' => strtolower($targetData['priority'] ?? 'normal'),
+                        'user_id' => Auth::id(),
+                        'actual' => null,
+                        'status' => null,
+                    ]);
+                }
+            } else {
+                $plan->targetObjectives()->create([
+                    'description' => $validated['target_description'],
+                    'quantity' => $validated['target_quantity'],
+                    'unit' => $validated['target_unit'] ?? null,
+                    'priority' => strtolower($validated['target_priority'] ?? 'normal'),
+                    'user_id' => Auth::id(),
+                    'actual' => null,
+                    'status' => null,
+                ]);
+            }
+
+            return $plan;
+        });
+
+        return redirect()->route('plans.show', $plan)->with('success', 'Plan Record created successfully with initial target objective.');
     }
 
     /**

@@ -119,6 +119,54 @@
                 </div>
                 @endif
 
+                <!-- Initial Target Objective (Required) -->
+                <div class="p-3 rounded mb-4" style="background: rgba(0, 240, 255, 0.04); border: 1px solid rgba(0, 240, 255, 0.25);">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <label class="form-label font-rajdhani text-uppercase text-neon-cyan fw-bold mb-0">
+                            <i class="bi bi-bullseye me-1"></i>INITIAL TARGET OBJECTIVE <span class="text-neon-pink">*</span>
+                        </label>
+                        <span class="badge" style="background: rgba(0, 240, 255, 0.15); color: #00f0ff; border: 1px solid rgba(0, 240, 255, 0.3); font-size: 0.7rem;">REQUIRED</span>
+                    </div>
+                    <small class="text-muted d-block mb-3">Every new plan must be initialized with at least one target objective.</small>
+
+                    <div class="mb-3">
+                        <label for="target_description" class="form-label font-rajdhani text-uppercase text-muted small">TARGET DESCRIPTION <span class="text-neon-pink">*</span></label>
+                        <textarea class="form-control @error('target_description') is-invalid @enderror" id="target_description" name="target_description" rows="2" placeholder="Specify the goal or deliverable to achieve..." required>{{ old('target_description') }}</textarea>
+                        @error('target_description')
+                            <div class="invalid-feedback text-neon-violet">{{ $message }}</div>
+                        @enderror
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-12 col-md-5">
+                            <label for="target_quantity" class="form-label font-rajdhani text-uppercase text-muted small">TARGET QUANTITY <span class="text-neon-pink">*</span></label>
+                            <input type="text" class="form-control @error('target_quantity') is-invalid @enderror" id="target_quantity" name="target_quantity" value="{{ old('target_quantity') }}" placeholder="e.g. 100, 5000, 100%" required>
+                            @error('target_quantity')
+                                <div class="invalid-feedback text-neon-violet">{{ $message }}</div>
+                            @enderror
+                        </div>
+                        <div class="col-12 col-md-4">
+                            <label for="target_unit" class="form-label font-rajdhani text-uppercase text-muted small">UNIT OF MEASURE</label>
+                            <input type="text" class="form-control @error('target_unit') is-invalid @enderror" id="target_unit" name="target_unit" value="{{ old('target_unit') }}" placeholder="e.g. units, hrs, %">
+                            @error('target_unit')
+                                <div class="invalid-feedback text-neon-violet">{{ $message }}</div>
+                            @enderror
+                        </div>
+                        <div class="col-12 col-md-3">
+                            <label for="target_priority" class="form-label font-rajdhani text-uppercase text-muted small">PRIORITY <span class="text-neon-pink">*</span></label>
+                            <select class="form-select @error('target_priority') is-invalid @enderror" id="target_priority" name="target_priority" required>
+                                <option value="low" {{ old('target_priority') === 'low' ? 'selected' : '' }}>LOW</option>
+                                <option value="normal" {{ old('target_priority', 'normal') === 'normal' ? 'selected' : '' }}>NORMAL</option>
+                                <option value="high" {{ old('target_priority') === 'high' ? 'selected' : '' }}>HIGH</option>
+                                <option value="critical" {{ old('target_priority') === 'critical' ? 'selected' : '' }}>CRITICAL</option>
+                            </select>
+                            @error('target_priority')
+                                <div class="invalid-feedback text-neon-violet">{{ $message }}</div>
+                            @enderror
+                        </div>
+                    </div>
+                </div>
+
                 <div class="row g-3 mb-4">
                     <div class="col-12 col-md-6">
                         <label for="start_date" class="form-label font-rajdhani text-uppercase text-muted small">START DATE <span class="text-neon-pink">*</span></label>

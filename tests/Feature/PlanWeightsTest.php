@@ -229,6 +229,8 @@ class PlanWeightsTest extends TestCase
                 'resource_weight' => 30,
                 'risk_weight' => 15,
                 'budget_weight' => 15,
+                'target_description' => 'Weight plan target',
+                'target_quantity' => '100',
             ]);
 
         $plan = PlanRecord::latest('id')->first();
