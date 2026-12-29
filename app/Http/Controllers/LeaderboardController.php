@@ -40,7 +40,7 @@ class LeaderboardController extends Controller
         // Calculate global metrics for Bayesian weighted scoring
         $allClosedScores = $closedPlans->map(fn (PlanRecord $plan) => (float) $plan->evaluation_score);
         $globalAverageScore = $allClosedScores->isNotEmpty() ? round($allClosedScores->avg(), 2) : 0.0;
-        $confidenceConstant = 3.0; // Baseline plan confidence threshold (C)
+        $confidenceConstant = 5.0; // Baseline plan confidence threshold (C)
 
         // Retrieve all executors
         $executors = User::whereHas('roles', function ($q) {

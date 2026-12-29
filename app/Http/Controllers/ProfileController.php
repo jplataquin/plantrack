@@ -207,7 +207,7 @@ class ProfileController extends Controller
         $allClosedPlans = PlanRecord::where('status', 'Close')->get();
         $allClosedScores = $allClosedPlans->map(fn (PlanRecord $plan) => (float) $plan->evaluation_score);
         $globalAverageScore = $allClosedScores->isNotEmpty() ? round($allClosedScores->avg(), 2) : 0.0;
-        $confidenceConstant = 3.0;
+        $confidenceConstant = 5.0;
 
         $bayesianScore = $closedPlansCount > 0
             ? round((($closedPlansCount * $averageScore) + ($confidenceConstant * $globalAverageScore)) / ($closedPlansCount + $confidenceConstant), 2)
@@ -300,7 +300,7 @@ class ProfileController extends Controller
         $allClosedPlans = PlanRecord::where('status', 'Close')->get();
         $allClosedScores = $allClosedPlans->map(fn (PlanRecord $plan) => (float) $plan->evaluation_score);
         $globalAverageScore = $allClosedScores->isNotEmpty() ? round($allClosedScores->avg(), 2) : 0.0;
-        $confidenceConstant = 3.0;
+        $confidenceConstant = 5.0;
 
         $bayesianScore = $closedPlansCount > 0
             ? round((($closedPlansCount * $averageScore) + ($confidenceConstant * $globalAverageScore)) / ($closedPlansCount + $confidenceConstant), 2)

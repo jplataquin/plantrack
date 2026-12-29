@@ -461,7 +461,7 @@ class LeaderboardTest extends TestCase
         $this->assertEquals(95.0, $alphaData['average_score']);
         $this->assertEquals(90.0, $betaData['average_score']);
 
-        // But due to Bayesian adjustment for volume (C = 3), Beta (rank 1) beats Alpha (rank 2)
+        // But due to Bayesian adjustment for volume (C = 5), Beta (rank 1) beats Alpha (rank 2)
         $this->assertGreaterThan($alphaData['bayesian_score'], $betaData['bayesian_score']);
         $this->assertEquals(1, $betaData['rank']);
         $this->assertEquals(2, $alphaData['rank']);
@@ -489,7 +489,7 @@ class LeaderboardTest extends TestCase
         // Formula banner and variables are displayed
         $response->assertSee('LEADERBOARD RANKING METHODOLOGY: BAYESIAN WEIGHTED AVERAGE');
         $response->assertSee('Bayesian Score = [ (n &times; Raw Avg) + (C &times; Baseline Avg) ] / (n + C)', false);
-        $response->assertSee('Baseline Confidence (C): 3 Plans');
+        $response->assertSee('Baseline Confidence (C): 5 Plans');
         $response->assertSee('SCORE (BAYESIAN)');
     }
 }
