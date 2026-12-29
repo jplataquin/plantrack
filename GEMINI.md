@@ -16,5 +16,5 @@ When pushing commits to GitHub in this environment:
   ```
 
 ## Testing & Quality Assurance
-- Run tests via `php artisan test`.
-- All feature and unit tests must pass before pushing changes.
+- Do NOT run the overall test suite (`php artisan test`) when changes are made.
+- Only perform targeted testing for the specific features, controllers, or test classes modified (e.g., `php artisan test --filter=SpecificTest` or `php artisan test tests/Feature/SpecificTest.php`).

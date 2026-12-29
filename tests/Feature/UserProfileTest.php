@@ -222,7 +222,8 @@ class UserProfileTest extends TestCase
 
         $response->assertStatus(200);
         $response->assertSee('80.0%');
-        $response->assertSee('AVG SCORE (CLOSED PLANS)');
+        $response->assertSee('BAYESIAN SCORE (CLOSED PLANS)');
+        $response->assertDontSee('AVG SCORE (CLOSED PLANS)');
         $response->assertSee('2 CLOSED PLANS');
         $response->assertSee('ASSIGNED PLAN RECORDS (4)');
         $response->assertSee($plan1->title);

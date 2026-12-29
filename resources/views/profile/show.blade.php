@@ -144,25 +144,25 @@
                     <div class="pt-3">
                         <span class="text-muted small font-rajdhani text-uppercase fw-bold d-block mb-2">MISSION METRICS</span>
 
-                        <!-- Average Score Card (Closed Plans Only) -->
+                        <!-- Bayesian Score Card (Closed Plans Only) -->
                         <div class="p-3 rounded mb-3" style="background: rgba(0, 255, 136, 0.08); border: 1px solid rgba(0, 255, 136, 0.35); box-shadow: 0 0 15px rgba(0, 255, 136, 0.15);">
                             <div class="d-flex align-items-center justify-content-between mb-1">
                                 <span class="text-neon-green small font-rajdhani text-uppercase fw-bold">
-                                    <i class="bi bi-award-fill me-1"></i>AVG SCORE (CLOSED PLANS)
+                                    <i class="bi bi-award-fill me-1"></i>BAYESIAN SCORE (CLOSED PLANS)
                                 </span>
                                 <span class="badge" style="background: rgba(0, 255, 136, 0.2); color: #00ff88; border: 1px solid #00ff88; font-size: 0.7rem;">
                                     {{ $closedPlansCount }} CLOSED {{ Str::plural('PLAN', $closedPlansCount) }}
                                 </span>
                             </div>
                             <div class="d-flex align-items-baseline gap-2">
-                                <span class="display-6 font-orbitron fw-bold text-neon-green" id="profile-average-score">{{ number_format($averageScore, 1) }}%</span>
-                                <small class="text-muted font-rajdhani">Performance Index</small>
+                                <span class="display-6 font-orbitron fw-bold text-neon-green" id="profile-bayesian-score">{{ number_format($bayesianScore, 1) }}%</span>
+                                <small class="text-muted font-rajdhani">Bayesian Performance Index</small>
                             </div>
                             <div class="progress mt-2" style="height: 6px; background-color: rgba(255, 255, 255, 0.1);">
-                                <div class="progress-bar bg-success" role="progressbar" style="width: {{ min(100, max(0, $averageScore)) }}%;" aria-valuenow="{{ $averageScore }}" aria-valuemin="0" aria-valuemax="100"></div>
+                                <div class="progress-bar bg-success" role="progressbar" style="width: {{ min(100, max(0, $bayesianScore)) }}%;" aria-valuenow="{{ $bayesianScore }}" aria-valuemin="0" aria-valuemax="100"></div>
                             </div>
                             <small class="text-muted d-block mt-2" style="font-size: 0.7rem;">
-                                Performance score averaged strictly from Plan records with status <strong>CLOSE</strong>.
+                                Performance score weighted via Bayesian average (C = {{ $confidenceConstant }}) against platform baseline ({{ number_format($globalAverageScore, 1) }}%).
                             </small>
                         </div>
 
