@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\PlanRecord;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -202,6 +203,16 @@ class ProfileController extends Controller
             ? round($closedPlans->avg(fn ($plan) => $plan->evaluation_score), 2)
             : 0.0;
 
+        // Calculate global metrics for Bayesian score
+        $allClosedPlans = PlanRecord::where('status', 'Close')->get();
+        $allClosedScores = $allClosedPlans->map(fn (PlanRecord $plan) => (float) $plan->evaluation_score);
+        $globalAverageScore = $allClosedScores->isNotEmpty() ? round($allClosedScores->avg(), 2) : 0.0;
+        $confidenceConstant = 3.0;
+
+        $bayesianScore = $closedPlansCount > 0
+            ? round((($closedPlansCount * $averageScore) + ($confidenceConstant * $globalAverageScore)) / ($closedPlansCount + $confidenceConstant), 2)
+            : 0.0;
+
         // Calculate Component Distribution for Closed Plans
         $componentStats = $this->calculateComponentDistributionStats($closedPlans);
 
@@ -218,6 +229,9 @@ class ProfileController extends Controller
             'closedPlansCount',
             'voidPlansCount',
             'averageScore',
+            'bayesianScore',
+            'confidenceConstant',
+            'globalAverageScore',
             'componentStats'
         ));
     }
@@ -282,6 +296,16 @@ class ProfileController extends Controller
             ? round($closedPlans->avg(fn ($plan) => $plan->evaluation_score), 2)
             : 0.0;
 
+        // Calculate global metrics for Bayesian scoring
+        $allClosedPlans = PlanRecord::where('status', 'Close')->get();
+        $allClosedScores = $allClosedPlans->map(fn (PlanRecord $plan) => (float) $plan->evaluation_score);
+        $globalAverageScore = $allClosedScores->isNotEmpty() ? round($allClosedScores->avg(), 2) : 0.0;
+        $confidenceConstant = 3.0;
+
+        $bayesianScore = $closedPlansCount > 0
+            ? round((($closedPlansCount * $averageScore) + ($confidenceConstant * $globalAverageScore)) / ($closedPlansCount + $confidenceConstant), 2)
+            : 0.0;
+
         $componentStats = $this->calculateComponentDistributionStats($closedPlans);
 
         return view('profile.print-distribution', compact(
@@ -289,6 +313,9 @@ class ProfileController extends Controller
             'closedPlans',
             'closedPlansCount',
             'averageScore',
+            'bayesianScore',
+            'confidenceConstant',
+            'globalAverageScore',
             'componentStats'
         ));
     }

@@ -190,8 +190,11 @@
                 </div>
                 <div class="col-6 col-lg-3">
                     <div class="stat-box">
-                        <span class="text-muted small font-rajdhani d-block">AVERAGE SCORE</span>
-                        <strong class="font-orbitron text-neon-cyan fs-6">{{ number_format($averageScore, 1) }}%</strong>
+                        <span class="text-muted small font-rajdhani d-block">BAYESIAN SCORE</span>
+                        <strong class="font-orbitron text-neon-cyan fs-6">{{ number_format($bayesianScore, 1) }}%</strong>
+                        @if ($closedPlansCount > 0)
+                            <span class="text-muted font-rajdhani d-block" style="font-size: 0.7rem;">(Raw Avg: {{ number_format($averageScore, 1) }}%)</span>
+                        @endif
                     </div>
                 </div>
             </div>
@@ -263,8 +266,11 @@
 
             <!-- Footer Notes -->
             <div class="d-flex flex-wrap justify-content-between align-items-center pt-2 border-top border-secondary small text-muted font-rajdhani">
-                <div>* Void items are excluded from hit and missed percentage calculations.</div>
-                <div class="d-flex gap-3">
+                <div>
+                    <div>* Void items are excluded from hit and missed percentage calculations.</div>
+                    <div>* Bayesian score applies baseline confidence (C = {{ $confidenceConstant }}) against global platform average ({{ number_format($globalAverageScore, 1) }}%).</div>
+                </div>
+                <div class="d-flex gap-3 mt-2 mt-sm-0">
                     <span><i class="bi bi-circle-fill text-neon-green me-1" style="font-size: 0.5rem;"></i>Hit</span>
                     <span><i class="bi bi-circle-fill me-1" style="color: #ff0055; font-size: 0.5rem;"></i>Missed</span>
                     <span><i class="bi bi-circle-fill text-secondary me-1" style="font-size: 0.5rem;"></i>Void (Excluded)</span>

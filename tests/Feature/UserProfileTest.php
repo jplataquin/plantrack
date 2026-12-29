@@ -410,6 +410,8 @@ class UserProfileTest extends TestCase
         $response->assertSee('Resources');
         $response->assertSee('Risk Management');
         $response->assertSee('Budget Items');
+        $response->assertSee('BAYESIAN SCORE');
+        $response->assertDontSee('AVERAGE SCORE');
         $response->assertSee('window.print()', false);
 
         // Test with profile picture thumbnail
